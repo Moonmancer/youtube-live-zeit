@@ -25,7 +25,6 @@ html.ytlz-idle,
 html.ytlz-idle body,
 html.ytlz-idle ytd-app {
   background-color: #000 !important;
-  transition: background-color var(--ytlz-fade, 1.5s) linear;
 }
 html.ytlz-idle:not(.ytlz-fading) { scrollbar-color: #000 #000; }
 html.ytlz-idle #masthead-container,
@@ -35,10 +34,23 @@ html.ytlz-idle #guide-content,
 html.ytlz-idle ytd-watch-flexy #below,
 html.ytlz-idle ytd-watch-flexy #secondary-inner > :not(:has(ytd-live-chat-frame)) {
   opacity: 0 !important;
+}
+html.ytlz-idle ytd-live-chat-frame { opacity: .6; }
+html.ytlz-idle.ytlz-still ytd-page-manager { opacity: .12; }
+
+/* Übergänge: beim Ausblenden (idle) und, falls eingeschaltet, beim Wiedereinblenden (waking) */
+html:is(.ytlz-idle, .ytlz-waking),
+html:is(.ytlz-idle, .ytlz-waking) :is(body, ytd-app) {
+  transition: background-color var(--ytlz-fade, 1.5s) linear;
+}
+html:is(.ytlz-idle, .ytlz-waking) :is(
+  #cinematics-container, #cinematics-full-bleed-container, ytd-mini-guide-renderer, #guide-content,
+  ytd-watch-flexy #below, ytd-watch-flexy #secondary-inner > *, ytd-live-chat-frame),
+html:is(.ytlz-idle.ytlz-still, .ytlz-waking) ytd-page-manager {
   transition: opacity var(--ytlz-fade, 1.5s) linear;
 }
-html.ytlz-idle ytd-live-chat-frame { opacity: .6; transition: opacity var(--ytlz-fade, 1.5s) linear; }
-html.ytlz-idle.ytlz-still ytd-page-manager { opacity: .12; transition: opacity var(--ytlz-fade, 1.5s) linear; }
+/* !important, weil die gedimmte Kopfzeile oben einen eigenen, kurzen Übergang hat. */
+html:is(.ytlz-idle, .ytlz-waking) #masthead-container { transition: opacity var(--ytlz-fade, 1.5s) linear !important; }
 
 /* 3) Pixel-Shift */
 html.ytlz-shift :is(#movie_player, ytd-masthead, ytd-mini-guide-renderer, #guide-content, ytd-watch-flexy #below, ytd-watch-flexy #secondary) {

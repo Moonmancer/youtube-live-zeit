@@ -35,15 +35,16 @@ Firefox findet Updates über `update_url` im Manifest → `updates.json` auf Git
 - `.ytp-live` an `.ytp-time-display` fehlt während Werbung.
 
 ## Burn-in-Schutz
-- Klassen am `<html>`: `ytlz-black`, `ytlz-shift`, `ytlz-idle`, `ytlz-fading` (Einfaden läuft), `ytlz-still` (kein Video läuft).
+- Klassen am `<html>`: `ytlz-black`, `ytlz-shift`, `ytlz-idle`, `ytlz-fading` (Ausblenden läuft), `ytlz-waking` (Wiedereinblenden läuft), `ytlz-still` (kein Video läuft).
 - Pixel-Shift nur nach links: nach rechts entsteht ein waagerechter Scrollbalken. Nicht auf `ytd-app` anwenden, sonst brechen fixierte Elemente.
 - Ambient-Leuchten: `#cinematics-container` und `#cinematics-full-bleed-container`.
 - Der Live-Chat ist ein eigener Frame und meldet Aktivität per `ytlz-activity` an die Hauptseite. Er wird im Ruhemodus nur gedimmt.
 - `focusOnly`: Eingaben ohne Fokus beenden den Ruhemodus nicht.
 - `fade`: Abdunkeln beginnt 300 ms nach der letzten Eingabe und endet mit Ablauf von `idleSeconds`.
+- `fadeIn` (Standard aus): Nach einer Eingabe wird so lange wieder eingeblendet, wie das Ausblenden dauert (1,5 s, mit `fade` fast `idleSeconds`). Solange beginnt kein neuer Ruhemodus.
 
-## Stand (1.4.1)
-Geprüft in einem Chromium-Browser: Zeitanzeige, Tooltip, Schwarz und Ambient-Leuchten auf echten YouTube-Seiten; Umschalten, Ruhemodus, Fokus-Option, Einfaden und Popup auf Testseiten.
+## Stand (1.4.2)
+Geprüft in einem Chromium-Browser: Zeitanzeige, Tooltip, Schwarz und Ambient-Leuchten auf echten YouTube-Seiten; Umschalten, Ruhemodus, Fokus-Option, Aus- und Wiedereinblenden und Popup auf Testseiten.
 
 Noch offen:
 - Test in Firefox durch Claude steht aus, vor allem `wrappedJSObject`

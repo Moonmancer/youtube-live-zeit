@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "name": "YouTube Live-Zeit und Burn-in-Schutz",
   "short_name": "YT Live-Zeit",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "Zeigt bei Livestreams die Zeit seit Stream-Start und macht YouTube schonender für OLED-Bildschirme.",
   "icons": {
     "48": "icons/icon.svg",

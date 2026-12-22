@@ -1,6 +1,6 @@
 "use strict";
 
-const DEFAULTS = { black: true, idle: true, shift: true, idleSeconds: 30, focusOnly: false, fade: false };
+const DEFAULTS = { black: true, idle: true, shift: true, idleSeconds: 30, focusOnly: false, fade: false, fadeIn: false };
 
 browser.storage.local.get(DEFAULTS).then((settings) => {
   for (const key of Object.keys(DEFAULTS)) {

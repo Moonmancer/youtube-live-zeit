@@ -1,7 +1,13 @@
 {
   "addons": {
     "youtube-live-zeit@levin.local": {
-      "updates": []
+      "updates": [
+        {
+          "version": "1.4.2",
+          "update_link": "https://github.com/Moonmancer/youtube-live-zeit/releases/download/v1.4.2/youtube-live-zeit-1.4.2.xpi",
+          "update_hash": "sha256:4a390b5f34bb1dfe725fc04d81ffad6f76a5a098fa9a12090fbf0543a0fb7776"
+        }
+      ]
     }
   }
 }

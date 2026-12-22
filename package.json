@@ -1,0 +1,14 @@
+{
+  "name": "youtube-live-zeit",
+  "private": true,
+  "scripts": {
+    "start": "web-ext run --source-dir src --start-url https://www.youtube.com",
+    "lint": "web-ext lint --source-dir src --self-hosted",
+    "build": "python package.py",
+    "sign": "python release.py --sign",
+    "release": "python release.py --publish"
+  },
+  "devDependencies": {
+    "web-ext": "*"
+  }
+}

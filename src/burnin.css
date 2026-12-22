@@ -1,0 +1,46 @@
+/* 1) Echtes Schwarz im dunklen Design */
+html.ytlz-black[dark],
+html.ytlz-black [dark] {
+  --yt-sys-color-baseline--base-background: #000 !important;
+  --yt-sys-color-baseline--raised-background: #0a0a0a !important;
+  --yt-spec-base-background: #000 !important;
+  --yt-spec-raised-background: #0a0a0a !important;
+  --yt-spec-general-background-a: #000 !important;
+  scrollbar-color: #333 #000;
+}
+html.ytlz-black[dark],
+html.ytlz-black[dark] body,
+html.ytlz-black[dark] ytd-app,
+html.ytlz-black[dark] ytd-masthead #background,
+html.ytlz-black[dark] #guide-content,
+html.ytlz-black[dark] #contentContainer.tp-yt-app-drawer {
+  background-color: #000 !important;
+}
+/* Die Kopfzeile steht immer an derselben Stelle: gedimmt, bis man sie benutzt. */
+html.ytlz-black[dark] #masthead-container { opacity: .55; transition: opacity .3s; }
+html.ytlz-black[dark] #masthead-container:is(:hover, :focus-within) { opacity: 1; }
+
+/* 2) Ruhemodus: nach einer Weile ohne Eingabe */
+html.ytlz-idle,
+html.ytlz-idle body,
+html.ytlz-idle ytd-app {
+  background-color: #000 !important;
+  transition: background-color var(--ytlz-fade, 1.5s) linear;
+}
+html.ytlz-idle:not(.ytlz-fading) { scrollbar-color: #000 #000; }
+html.ytlz-idle #masthead-container,
+html.ytlz-idle :is(#cinematics-container, #cinematics-full-bleed-container), /* Ambient-Leuchten */
+html.ytlz-idle ytd-mini-guide-renderer,
+html.ytlz-idle #guide-content,
+html.ytlz-idle ytd-watch-flexy #below,
+html.ytlz-idle ytd-watch-flexy #secondary-inner > :not(:has(ytd-live-chat-frame)) {
+  opacity: 0 !important;
+  transition: opacity var(--ytlz-fade, 1.5s) linear;
+}
+html.ytlz-idle ytd-live-chat-frame { opacity: .6; transition: opacity var(--ytlz-fade, 1.5s) linear; }
+html.ytlz-idle.ytlz-still ytd-page-manager { opacity: .12; transition: opacity var(--ytlz-fade, 1.5s) linear; }
+
+/* 3) Pixel-Shift */
+html.ytlz-shift :is(#movie_player, ytd-masthead, ytd-mini-guide-renderer, #guide-content, ytd-watch-flexy #below, ytd-watch-flexy #secondary) {
+  translate: var(--ytlz-x, 0) var(--ytlz-y, 0);
+}

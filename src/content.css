@@ -1,0 +1,13 @@
+.ytlz-time {
+  display: none;
+  margin-right: 8px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+}
+/* YouTube setzt .ytp-live nur, während wirklich der Livestream läuft (nicht bei Werbung). */
+.ytp-time-display.ytp-live .ytlz-time:not(:empty) {
+  display: inline-block;
+}

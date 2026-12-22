@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Burn-in-Schutz</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { width: 270px; margin: 0; padding: 14px; font: 14px system-ui, sans-serif; }
+  h1 { font-size: 15px; margin: 0 0 10px; }
+  label { display: flex; align-items: center; gap: 8px; padding: 6px 0; }
+  select { margin-left: auto; }
+</style>
+</head>
+<body>
+<h1>Burn-in-Schutz für YouTube</h1>
+<label><input type="checkbox" id="black"> Echtes Schwarz, gedimmte Kopfzeile</label>
+<label><input type="checkbox" id="shift"> Bild minimal verschieben</label>
+<label><input type="checkbox" id="idle"> Ruhemodus ohne Eingabe</label>
+<label>Ruhemodus nach
+  <select id="idleSeconds">
+    <option value="1">1 Sekunde</option>
+    <option value="2">2 Sekunden</option>
+    <option value="3">3 Sekunden</option>
+    <option value="5">5 Sekunden</option>
+    <option value="10">10 Sekunden</option>
+    <option value="30">30 Sekunden</option>
+    <option value="60">1 Minute</option>
+    <option value="180">3 Minuten</option>
+  </select>
+</label>
+<label><input type="checkbox" id="fade"> Über diese Zeit langsam einfaden</label>
+<label><input type="checkbox" id="focusOnly"> Nur beenden, wenn der Tab den Fokus hat</label>
+<script src="popup.js"></script>
+</body>
+</html>

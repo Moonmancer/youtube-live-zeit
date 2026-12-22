@@ -1,0 +1,61 @@
+{
+  "manifest_version": 2,
+  "name": "YouTube Live-Zeit und Burn-in-Schutz",
+  "short_name": "YT Live-Zeit",
+  "version": "1.4.1",
+  "description": "Zeigt bei Livestreams die Zeit seit Stream-Start und macht YouTube schonender für OLED-Bildschirme.",
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "youtube-live-zeit@levin.local",
+      "update_url": "https://raw.githubusercontent.com/Moonmancer/youtube-live-zeit/main/updates.json",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.youtube.com/*",
+        "*://www.youtube-nocookie.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://www.youtube.com/*",
+        "*://www.youtube-nocookie.com/*"
+      ],
+      "js": [
+        "burnin.js"
+      ],
+      "css": [
+        "burnin.css"
+      ],
+      "all_frames": true,
+      "run_at": "document_start"
+    }
+  ],
+  "permissions": [
+    "storage"
+  ],
+  "browser_action": {
+    "default_icon": "icons/icon.svg",
+    "default_title": "Burn-in-Schutz",
+    "default_popup": "popup.html"
+  }
+}
